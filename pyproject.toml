@@ -1,0 +1,10 @@
+[project]
+name = "leetcode-hot100-learning-note"
+version = "0.1.0"
+description = "LeetCode Hot 100 Python 二刷题解、测试与进度记录"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
