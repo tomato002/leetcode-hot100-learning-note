@@ -21,7 +21,7 @@
 ├── common/structures.py    # ListNode / TreeNode / Node 及构造、序列化工具
 ├── data/problems.json      # 100 题的元数据（题号、难度、分类、文件路径）
 ├── docs/templates/         # 题解与测试的写法模板
-├── notes/                  # 你自己的笔记和错题本
+├── notes/                  # 你的笔记、错题本、Python 数据结构速查
 ├── scripts/progress.py     # 统计 PROGRESS.md 的完成进度
 ├── PROGRESS.md             # 100 题打卡表
 ├── STUDY_PLAN.md           # 4 周二刷计划
@@ -103,6 +103,10 @@ class Solution:
 - 方法名、参数、返回值与 LeetCode 保持一致，方便直接复制。
 - 链表题从 `common.structures` 导入 `ListNode`；二叉树题导入 `TreeNode`；138 题导入 `Node`。
 - 测试文件放在 `tests/test_<专题>.py`，使用 pytest；顺序无关的答案会先排序或转为集合再比较。
+
+## 速查
+
+刷题时忘了 list / dict / set / deque / heapq / 链表 / 二叉树怎么操作，见 [notes/Python数据结构速查.md](notes/Python数据结构速查.md)。
 
 ## 进度
 
