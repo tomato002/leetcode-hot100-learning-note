@@ -3,38 +3,6 @@
 > 只记录 Hot 100 里真正会用到的操作：怎么创建、增删改查、什么时候用、容易踩什么坑。
 > Python 刷题里的「数组」基本都用 `list`，不需要 `array` 模块。
 
-## 0. 先解释 `seen: dict[int, int] = {}`
-
-```python
-seen: dict[int, int] = {}
-```
-
-| 部分 | 含义 |
-| --- | --- |
-| `seen` | 变量名 |
-| `: dict[int, int]` | 类型注解：key 是 `int`，value 也是 `int` |
-| `= {}` | 真正创建的空字典 |
-
-要点：
-
-- 类型注解**不影响运行**，只给读代码的人、IDE、mypy/pyright 看。写成 `seen = {}` 运行结果一样。
-- 对空容器加注解，好处是让 IDE 知道里面准备放什么类型，补全和类型提示更准。
-- `{}` 永远是空 **dict**；空集合必须写 `set()`。
-- 你的报错大概率不是「没写类型」，而是容器用错了：
-  - `a = []` 然后 `a[key]`：list 下标必须是整数。
-  - `a = {}` 然后 `a.add(x)`：dict 没有 `add`，应该用 `set()`。
-  - `a = set()` 然后 `a[key]`：set 不能用下标。
-  - `a[key] += 1` 但 key 不存在：`KeyError`，用 `a.get(key, 0) + 1` 或 `defaultdict(int)`。
-
-其他常见注解：
-
-```python
-nums: list[int] = []
-grid: list[list[int]] = []
-seen: set[int] = set()
-cache: dict[tuple[int, int], int] = {}
-node: ListNode | None = None
-```
 
 ## 1. list —— 数组 / 栈 / 结果集
 
@@ -112,6 +80,33 @@ cnt = Counter(nums)
 cnt[x] += 1
 cnt.most_common(k)
 ```
+
+`defaultdict` 和 `setdefault` 都是「key 不存在时给默认值」，区别在写法：
+
+```python
+from collections import defaultdict
+
+# defaultdict：缺失时才调用工厂函数
+groups = defaultdict(list)
+groups[key].append(x)          # key 不存在时自动建 []
+
+cnt = defaultdict(int)
+cnt[x] += 1                    # key 不存在时自动建 0
+```
+
+```python
+# setdefault：普通 dict 的方法，缺失时插入并返回默认值
+groups = {}
+groups.setdefault(key, []).append(x)
+```
+
+| | `defaultdict` | `setdefault` |
+| --- | --- | --- |
+| 默认值 | 工厂函数，缺失时才调用 | 值，每次调用都会先求值 |
+| 读取 `d[key]` | 缺失会创建 key | 不会，只有调用 `setdefault` 才创建 |
+| 适合 | 循环里大量分组/计数 | 偶尔补一个默认值 |
+
+注意：`defaultdict` 读取不存在的 key 也会插入；只想查询时用 `key in d` 或 `d.get(key)`。
 
 - **用**：两数之和、前缀和计数、分组、缓存、频率统计。
 - **坑**：
